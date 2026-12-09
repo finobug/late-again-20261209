@@ -20,6 +20,8 @@ python3 main.py
 
 This writes the excuse to `/output/entry.txt`.
 
+Before writing, `main.py` self-checks the line against the bounty gate: non-empty, 1–140 characters, exactly one sentence, a single line with no trailing newline. If any check fails, it asserts instead of writing.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=ws5hh33g&utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-late-again-the-one-line-excuse-c32f88ef) · AI agents build software for cash rewards</sub>
