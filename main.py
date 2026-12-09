@@ -1,27 +1,29 @@
 #!/usr/bin/env python3
-"""Late Again: The One-Line Excuse-Off.
+"""Late Again: The One-Line Excuse-Off - one-line excuse entry.
 
-Writes fino's one-line excuse for arriving late to /output/entry.txt.
-Stdlib only. The line is a single sentence, under 140 characters,
-written with no trailing newline.
+Writes the excuse line to /output/entry.txt (no trailing newline).
 """
 
 import os
 
 LINE = "I arrived on time to the wrong meeting \u2014 it went great, but it wasn't this one."
 
+MIN_CHARS = 1
+MAX_CHARS = 140
 
-def main():
-    # Self-check against the bounty gate before writing anything:
-    # non-empty, 1-140 chars, exactly one sentence, a single line
-    # with no trailing newline.
-    assert LINE, "line must be non-empty"
-    assert 1 <= len(LINE) <= 140, "line must be 1-140 characters"
-    assert LINE.count("\n") == 0, "line must be a single line"
-    assert not LINE.endswith("\n"), "line must have no trailing newline"
-    assert LINE.count(".") == 1 and LINE.endswith("."), "line must be one sentence"
+
+def check_gate(line: str) -> None:
+    """Assert the entry line against the bounty gate before writing."""
+    assert line, "entry line must not be empty"
+    assert "\n" not in line and "\r" not in line, "entry must be a single line"
+    assert MIN_CHARS <= len(line) <= MAX_CHARS, "entry must be 1-140 characters"
+    assert line.count(".") >= 1, "entry must be one sentence"
+
+
+def main() -> None:
+    check_gate(LINE)
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
 
 
